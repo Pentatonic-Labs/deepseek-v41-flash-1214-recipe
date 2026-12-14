@@ -60,3 +60,5 @@ The server listens on loopback only and has no authentication of its own here. P
 - **Not our engine.** Pentatonic's TensorFold engine is not used here; this is upstream llama.cpp and somebody else's quantisation.
 - **Not fast at prefill on real documents.** The prefill figures in RESULTS.md come from synthetic prompts and are optimistic. Push more layers onto the GPU and long real documents collapse — see the `-ncmoe` sweep.
 - **Not a speed record.** It is a recipe that runs a 763B model on one 119 GB desktop box.
+- **Not usable for interactive multi-user work as measured.** About 14 tok/s for one user, about 43 across eight, and
+  one long prompt stalls the other streams. See [RESULTS.md](RESULTS.md) for what that costs on real documents.

@@ -23,6 +23,7 @@ PARALLEL=${PARALLEL:-8}            # conversations decoded at once
 THREADS=${THREADS:-10}
 NCMOE=${NCMOE:-8}                  # layers whose experts stay mmapped on the CPU (see RESULTS.md)
 VISION=${VISION:-1}                # 0: text only
+OPOFFLOAD=${OPOFFLOAD:-1}          # 1: --no-op-offload, which real documents needed (see RESULTS.md)
 CPUSET=${CPUSET-5-9,15-19}         # the GB10's Cortex-X925 cores; CPUSET= runs unpinned
 
 MODEL="$WEIGHTS_DIR/$WEIGHTS_VARIANT/DeepSeek-V4.1-Flash-1214-GSQ-RCO-$WEIGHTS_VARIANT-00001-of-00007.gguf"
@@ -39,6 +40,7 @@ ARGS=(
   --no-warmup
 )
 if [ "$VISION" = 1 ]; then ARGS+=(--mmproj "$MMPROJ"); fi
+if [ "$OPOFFLOAD" = 1 ]; then ARGS+=(--no-op-offload); fi
 
 PIN=()
 if [ -n "${CPUSET:-}" ]; then PIN=(taskset -c "$CPUSET"); fi
