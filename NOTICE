@@ -1,0 +1,19 @@
+Pentatonic Labs DeepSeek-V4.1-Flash-1214 recipe
+Copyright 2026 Pentatonic Ltd
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This recipe stands on other people's work:
+
+- DeepSeek-V4.1-Flash-1214 by DeepSeek. MIT.
+  https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
+- The GSQ-RCO IQ1_M quantisation of it, by AtomicChat. MIT.
+  https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF
+  This recipe downloads those weights and does not modify or redistribute them.
+- llama.cpp by the ggml-org contributors, the engine that serves it. MIT.
+  https://github.com/ggml-org/llama.cpp
+- Funnel Display, Funnel Sans and Atkinson Hyperlegible Mono, used only in the
+  chart renderer of the tool that produced the post graphic. SIL OFL 1.1.
+  Not used by this recipe and not included here.
+
+Pentatonic's own TensorFold engine is not used in this recipe.
