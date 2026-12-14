@@ -1,5 +1,7 @@
 # DeepSeek-V4.1-Flash-1214 on one DGX Spark
 
+![Decode on one DGX Spark: 13.7 tok/s at one stream, 33.0 at four, 42.7 at eight](banner.png)
+
 The Pentatonic Labs recipe for serving [DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) — a 763-billion-parameter open model — on a single NVIDIA DGX Spark:
 
 - **Weights:** a public low-bit build, [AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF](https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF), variant **IQ1_M** (about 1.75 bits per weight on the backbone). We did not make it and **we have not measured its quality** — see *What this recipe is not*.
