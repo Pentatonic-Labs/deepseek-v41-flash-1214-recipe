@@ -109,6 +109,32 @@ models, so the arm cannot separate them. Median latency was 583 s against Qwen4'
 - **It is too slow for interactive multi-user use.** About 14 tok/s for one user, about 43 across 8, and one long
   prompt stalls every other stream. The honest claim is that 1214 *runs* on one Spark, not that it runs well.
 
+## Cutting experts: tried, and it does not work
+
+We cut 64 of the 384 experts per layer (chosen on six domains, REAP-style) to get the whole model onto the GPU. It
+fits - 94.3 GiB of weights, all 41 layers resident, about 17 GiB spare - and it is faster: **20.4 / 53.5 / 71.4
+tok/s** prose at 1 / 4 / 8 streams against 15.2 / 33.0 / 43.9 for the 384 build with `-ncmoe 8`.
+
+**It fails on quality.** On the same 15 SeesaBench tasks with matching prompts:
+
+| Same 15 tasks | 320 cut | 384 build | Qwen4 |
+|---|---|---|---|
+| Mean score | **0.728** | 0.917 | 0.967 |
+| Pass rate | 0.667 | 0.800 | 0.867 |
+
+The losses are replies that do not stop: three tasks ran to the 32,000-token cap with no answer where the 384 build
+answered in 3-6k tokens, and one produced wrong arithmetic after 25,781 tokens. Paired against Qwen4 the difference
+is -0.239 (95% -0.488 to -0.029).
+
+**Do not cut experts on this build.** Our routing statistics looked fine for the cut - KL 0.040 on held-out English -
+and did not predict any of this: that metric is next-token error on short text at full precision, and it covers
+neither long generation nor a cut stacked on a 1.75-bit quantisation. If you want to try a cut, measure it on a
+higher-precision build first, so cut damage can be told apart from quantisation damage.
+
+DSpark drafting does fit beside the all-GPU cut (104.9 GiB with the drafter, no paging) and helps one stream - 1.4x
+prose, 1.9x code, 1.3x chat - but is slower than no drafting at 4 and 8 streams, and it cannot fix quality, because
+the target model still decides every token.
+
 ## Not done
 
 | | |
