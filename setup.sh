@@ -22,12 +22,17 @@ git -C "$WORK/llama.cpp" checkout --detach "$LLAMA_CPP_COMMIT"
 cmake -S "$WORK/llama.cpp" -B "$WORK/llama.cpp/build" -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build "$WORK/llama.cpp/build" --config Release -j "$JOBS" --target llama-server
 
-echo "==> weights $WEIGHTS_REPO @ $WEIGHTS_REVISION ($WEIGHTS_VARIANT)"
-hf download "$WEIGHTS_REPO" \
-  --revision "$WEIGHTS_REVISION" \
-  --local-dir "$WEIGHTS_DIR" \
-  --include "$WEIGHTS_VARIANT/*" \
-  --include "mmproj-*.gguf" \
+echo "==> weights: $WEIGHTS_VARIANT shards from $WEIGHTS_REPO @ $WEIGHTS_REVISION"
+SHARDS=()
+for n in 1 2 3 4 5 6 7; do
+  SHARDS+=("$WEIGHTS_VARIANT/DeepSeek-V4.1-Flash-1214-GSQ-RCO-$WEIGHTS_VARIANT-0000$n-of-00007.gguf")
+done
+hf download "$WEIGHTS_REPO" --revision "$WEIGHTS_REVISION" --local-dir "$WEIGHTS_DIR" --include "${SHARDS[@]}"
+
+echo "==> extras from $EXTRAS_REPO @ $EXTRAS_REVISION"
+hf download "$EXTRAS_REPO" --revision "$EXTRAS_REVISION" --local-dir "$WEIGHTS_DIR" \
+  --include "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf" \
+  --include "DeepSeek-V4.1-Flash-1214-DSpark.gguf" \
   --include "components/*" \
   --include "chat_template.jinja" \
   --include "SHA256SUMS"
